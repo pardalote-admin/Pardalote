@@ -9,7 +9,7 @@
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="theme-color" content="#14130f">
+<meta name="theme-color" content="#06070c">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pardalote Ventures">
 <meta property="og:title" content="Pardalote Ventures">
@@ -21,113 +21,206 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE calm, assured company page; motion is slow and scroll-led, never showy
+   IDEA one night turning into one morning: the logo's spots are the stars, the yellow spot rises into the sun
+   PICTURE a fixed full-screen sky (canvas) with parallax star layers, the rising yellow sun and a eucalyptus treeline
+   COLOUR night ink #06070c to pale day #f7f6f2; white stars; pardalote yellow #f3b811; eucalyptus greens
+   TYPE Sora 600 display + Inter text
+   LAYOUT no boxes: full-bleed sections float over the sky, divided by space and hairlines; phone stacks to one column */
+:root{--yel:#f3b811;--ink:#14130f;--light:#f2f0ea;--fg:var(--light);--muted:rgba(242,240,234,.66);--rule:rgba(242,240,234,.18)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:#06070c;color:var(--light);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;font-weight:600;letter-spacing:-.02em;line-height:1.06;margin:0}
+p{margin:0}
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block}
+#hills{position:fixed;left:0;right:0;bottom:0;height:24vh;min-height:140px;z-index:1;pointer-events:none;will-change:transform}
+#hills svg{position:absolute;inset:0;width:100%;height:100%}
+main,footer{position:relative;z-index:2}
+section{position:relative}
+.light{--fg:var(--light);--muted:rgba(242,240,234,.68);--rule:rgba(242,240,234,.2);color:var(--fg)}
+.dark{--fg:#14130f;--muted:rgba(20,19,15,.66);--rule:rgba(20,19,15,.16);color:var(--fg)}
+.muted{color:var(--muted)}
+/* header */
+.top{position:fixed;top:0;left:0;right:0;z-index:10;padding-top:env(safe-area-inset-top,0px);transition:color .6s,background-color .6s;color:var(--hfg,#f2f0ea)}
+.top.scrolled{background:var(--hbg,rgba(6,7,12,.35));backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:68px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:Sora,Inter,sans-serif;font-weight:600;font-size:17px;letter-spacing:-.01em;white-space:nowrap}
+.brand img{width:30px;height:30px;border-radius:7px;box-shadow:0 0 0 1px rgba(255,255,255,.14)}
+.nav{display:flex;align-items:center;gap:clamp(14px,2.4vw,32px);font-size:15px}
+.nav a{text-decoration:none;opacity:.72;transition:opacity .2s}
+.nav a:hover{opacity:1}
+.clock{display:flex;align-items:center;gap:8px;font-variant-numeric:tabular-nums;font-size:13px;opacity:.72;white-space:nowrap}
+.clock i{width:9px;height:9px;border-radius:50%;background:var(--yel);box-shadow:0 0 0 3px rgba(243,184,17,.18)}
+/* hero */
+.hero{min-height:100svh;display:flex;align-items:center;padding-block:120px 80px}
+.hero h1{font-size:clamp(44px,7.4vw,104px);max-width:9.5em}
+.hero .lead{margin-top:28px;font-size:clamp(17px,1.5vw,20px);max-width:31em;color:var(--muted)}
+.cue{position:absolute;left:50%;bottom:32px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;font-size:13px;color:var(--muted);text-decoration:none}
+.cue span{width:1px;height:44px;background:linear-gradient(var(--light),transparent);transform-origin:top;animation:drop 2.4s ease-in-out infinite}
+@keyframes drop{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+/* shared section rhythm */
+.sec{padding-block:clamp(110px,16vh,200px)}
+.kicker{font-size:15px;color:var(--muted);margin-bottom:18px}
+.sec h2{font-size:clamp(34px,4.6vw,64px);max-width:13em}
+/* approach timeline */
+.line{position:relative;height:1px;background:var(--rule);margin:72px 0 0}
+.line b{position:absolute;left:0;top:0;height:1px;width:calc(var(--lp,0)*100%);background:var(--fg)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,64px)}
+.step{position:relative;padding-top:40px}
+.step .dot{position:absolute;top:-6px;left:0;width:11px;height:11px;border-radius:50%;background:#06070c;border:1px solid var(--muted);transition:background .5s,border-color .5s,box-shadow .5s}
+.step.on .dot{background:var(--light);border-color:var(--light)}
+.step.on:last-child .dot{background:var(--yel);border-color:var(--yel);box-shadow:0 0 18px 4px rgba(243,184,17,.45)}
+.step h3{font-size:26px;margin-bottom:12px}
+.step p{color:var(--muted);max-width:24em}
+/* statement */
+.statement{font-family:Sora,Inter,sans-serif;font-weight:600;letter-spacing:-.02em;line-height:1.14;font-size:clamp(30px,4.4vw,60px);max-width:17em}
+.statement span{opacity:var(--o,1);transition:opacity .25s linear}
+.values{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(24px,3vw,48px);margin-top:96px}
+.values div{border-top:1px solid var(--rule);padding-top:22px}
+.values h3{font-size:19px;margin-bottom:10px;display:flex;align-items:center;gap:10px}
+.values h3::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--yel)}
+.values p{color:var(--muted);font-size:15px}
+/* mark */
+.markgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,7vw,120px);align-items:center}
+.markgrid .copy p{font-size:clamp(17px,1.4vw,19px);color:var(--muted);max-width:30em}
+.markgrid .copy p+p{margin-top:18px}
+.markgrid .copy h2{margin-bottom:28px}
+.marktags{will-change:transform}
+.mark{position:relative;width:min(100%,340px);aspect-ratio:1}
+.mark svg{width:100%;height:100%;display:block;filter:drop-shadow(0 30px 60px rgba(20,19,15,.18))}
+.tag{position:absolute;display:flex;align-items:center;gap:10px;font-size:14px;color:var(--fg);white-space:nowrap}
+.tag::before{content:"";width:56px;height:1px;background:var(--fg);opacity:.5}
+.tag.t1{top:9%;right:-8%;transform:translateX(100%)}
+.tag.t2{top:57%;right:-8%;transform:translateX(100%)}
+/* company */
+.facts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(40px,7vw,120px);align-items:start}
+.facts dl{margin:0;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
+.facts dt,.facts dd{margin:0;padding:18px 0;border-top:1px solid var(--rule)}
+.facts dt{color:var(--muted)}
+/* contact */
+.contact{padding-block:clamp(110px,16vh,200px) clamp(160px,30vh,280px)}
+.contact h2{font-size:clamp(40px,6.4vw,88px)}
+.mail{display:inline-block;margin-top:36px;font-family:Sora,Inter,sans-serif;font-size:clamp(22px,3.2vw,40px);font-weight:600;letter-spacing:-.01em;text-decoration:none;background:linear-gradient(var(--yel),var(--yel)) 0 100%/100% 3px no-repeat;padding-bottom:6px;transition:background-size .35s;overflow-wrap:anywhere}
+.mail:hover{background-size:100% 40%}
+.contact p{margin-top:22px;color:var(--muted);max-width:32em}
+footer{font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;padding-block:28px calc(28px + env(safe-area-inset-bottom,0px));border-top:1px solid rgba(20,19,15,.14)}
+footer nav{display:flex;gap:24px}
+footer a{text-decoration:none;color:rgba(20,19,15,.66)}
+footer a:hover{color:#14130f}
+/* reveal */
+.js .rv{opacity:0;transform:translateY(28px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.js .rv.in{opacity:1;transform:none}
+@media(max-width:900px){.values{grid-template-columns:repeat(2,minmax(0,1fr))}.markgrid,.facts{grid-template-columns:minmax(0,1fr)}.tag.t1,.tag.t2{position:static;transform:none;margin-top:12px}.mark{width:min(100%,320px)}.marktags{display:flex;flex-direction:column;align-items:center}}
+@media(max-width:640px){.nav a.hide-s,.clock{display:none}.steps{grid-template-columns:minmax(0,1fr);gap:8px}.line{display:none}.step{padding-top:28px;padding-left:28px;border-left:1px solid var(--rule)}.step .dot{left:-6px;top:34px}.values{grid-template-columns:minmax(0,1fr);margin-top:64px}.facts dl{grid-template-columns:minmax(0,1fr)}.facts dd{border-top:0;padding-top:0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cue span{animation:none}.js .rv{opacity:1;transform:none;transition:none}}
+</style>
 </head>
 <body>
-<header class="top">
+<canvas id="sky" aria-hidden="true"></canvas>
+<div id="hills" aria-hidden="true">
+  <svg viewBox="0 0 1440 300" preserveAspectRatio="xMidYMax slice">
+    <path id="h1" d="M0 150C160 110 300 96 470 120S780 170 960 132 1270 84 1440 110V300H0Z"/>
+    <path id="h2" d="M0 206C120 176 240 168 380 188S640 226 820 196 1160 150 1440 178V300H0Z"/>
+    <path id="h3" d="M0 250C40 236 70 214 104 222 132 196 170 200 190 224 230 206 262 214 286 236 340 230 400 246 460 238 520 214 560 196 600 214 630 190 676 196 694 222 740 230 820 244 900 240 960 220 1000 208 1036 224 1064 202 1104 206 1120 230 1180 242 1260 236 1320 224 1360 216 1400 226 1440 232V300H0Z"/>
+  </svg>
+</div>
+
+<header class="top" id="top">
   <div class="wrap">
     <a class="brand" href="#"><img src="brand/pardalote-icon.svg" alt="">Pardalote Ventures</a>
-    <nav class="nav"><a href="#approach">Approach</a><a class="hide-s" href="#company">Company</a><a href="#contact">Contact</a></nav>
+    <nav class="nav">
+      <a href="#approach">Approach</a><a class="hide-s" href="#mark">Our mark</a><a class="hide-s" href="#company">Company</a><a href="#contact">Contact</a>
+      <span class="clock" aria-hidden="true"><i></i><span id="clock">04:40</span></span>
+    </nav>
   </div>
 </header>
 
 <main>
-<section class="hero">
-  <div class="hero-text">
-    <h1>Find what works.<br>Build what lasts.</h1>
-    <p class="lead">Pardalote Ventures is a US e-commerce company. We test consumer products in the American market, listen to what customers tell us, and build lasting brands around the products they prove they want.</p>
-    <div class="btns"><a class="btn solid" href="#approach">Our approach</a><a class="btn" href="#contact">Get in touch</a></div>
-  </div>
-  <div class="plate" aria-label="Illustration of a spotted pardalote perched on a branch">
-    <svg id="bird" viewBox="0 0 600 600" preserveAspectRatio="xMidYMid slice" role="img" aria-hidden="true"></svg>
-    <span class="cap">Spotted pardalote, Pardalotus punctatus</span>
-  </div>
-</section>
+  <section class="hero light" data-stage>
+    <div class="wrap">
+      <h1 class="rv">Find what works. Build what lasts.</h1>
+      <p class="lead rv" style="--d:.15s">Pardalote Ventures is a US e-commerce company. We test consumer products in the American market and build lasting brands around the few that customers prove they want.</p>
+    </div>
+    <a class="cue" href="#approach"><span></span>Scroll to first light</a>
+  </section>
 
-<section id="approach" class="band">
-  <div class="wrap">
-    <h2>How we work</h2>
-    <p class="lead" style="margin-top:16px">Most products don't deserve a brand. We take small, careful bets, keep the ones that customers back with their wallets, and invest in those for the long run.</p>
-    <div class="steps">
-      <div class="step">
-        <svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2"><circle cx="19" cy="19" r="11"/><path d="m27 27 10 10"/><circle cx="19" cy="19" r="3" fill="#f3b811" stroke="none"/></svg>
-        <h3>Discover</h3>
-        <p>We research everyday problems and look for well-made products that solve them better than what people already have.</p>
-      </div>
-      <div class="step">
-        <svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 36h32"/><path d="M10 36V26M18 36V18M26 36V22M34 36V9"/><circle cx="34" cy="9" r="3" fill="#f3b811" stroke="none"/></svg>
-        <h3>Validate</h3>
-        <p>We test with real customers across the United States, in small runs, and let demand, reviews and returns tell us what is working.</p>
-      </div>
-      <div class="step">
-        <svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 38V20l14-12 14 12v18z"/><path d="M18 38V27h8v11"/><circle cx="22" cy="18" r="3" fill="#f3b811" stroke="none"/></svg>
-        <h3>Build</h3>
-        <p>When a product earns its place, we build a brand around it, with dependable supply, honest marketing and service people remember.</p>
+  <section id="approach" class="sec light" data-stage>
+    <div class="wrap">
+      <p class="kicker rv">How we work</p>
+      <h2 class="rv">Many ideas start in the dark. Only a few earn the daylight.</h2>
+      <div class="line" id="line"><b></b></div>
+      <div class="steps" id="steps">
+        <div class="step rv"><span class="dot"></span><h3>Discover</h3><p>We research everyday problems and look for well-made products that solve them better than what people already have.</p></div>
+        <div class="step rv" style="--d:.1s"><span class="dot"></span><h3>Validate</h3><p>We test with real customers across the United States in small runs, and let demand, reviews and returns tell us what works.</p></div>
+        <div class="step rv" style="--d:.2s"><span class="dot"></span><h3>Build</h3><p>When a product earns its place, we build a brand around it, with dependable supply, honest marketing and service people remember.</p></div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="band panel">
-  <div class="wrap split">
-    <div>
-      <h2>What we stand for</h2>
-      <p class="lead" style="margin-top:16px">We are building a business customers, suppliers and partners can rely on.</p>
+  <section class="sec light" data-stage>
+    <div class="wrap">
+      <p class="kicker rv">What we stand for</p>
+      <p class="statement" id="statement">We are building a business that customers, suppliers and partners can rely on, one careful decision at a time.</p>
+      <div class="values">
+        <div class="rv"><h3>Honest products</h3><p>Accurate descriptions, real photos and clear delivery times. If we wouldn't buy it, we don't sell it.</p></div>
+        <div class="rv" style="--d:.08s"><h3>Customers first</h3><p>Responsive support, straightforward returns and every order followed through to the doorstep.</p></div>
+        <div class="rv" style="--d:.16s"><h3>Reliable partners</h3><p>Fair terms and on-time payment for the suppliers, platforms and providers we work with.</p></div>
+        <div class="rv" style="--d:.24s"><h3>Disciplined growth</h3><p>Evidence before expansion. We grow what the numbers support and stop what they don't.</p></div>
+      </div>
     </div>
-    <div class="values">
-      <div><i></i><h3>Honest products</h3><p>Accurate descriptions, real photos and clear delivery times. If we wouldn't buy it, we don't sell it.</p></div>
-      <div><i></i><h3>Customers first</h3><p>Responsive support, straightforward returns and every order followed through to the doorstep.</p></div>
-      <div><i></i><h3>Reliable partners</h3><p>Fair terms and on-time payment for the suppliers, platforms and service providers we work with.</p></div>
-      <div><i></i><h3>Disciplined growth</h3><p>Evidence before expansion. We grow what the numbers support and stop what they don't.</p></div>
-    </div>
-  </div>
-</section>
+  </section>
 
-<section class="band">
-  <div class="wrap why">
-    <div class="dots"><svg id="spots" viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg></div>
-    <div>
-      <h2>Why the pardalote</h2>
-      <p class="lead" style="margin-top:16px">Pardalotes are some of Australia's smallest birds. They are easy to miss, sharp-eyed and constantly at work, and they dig their own nesting tunnels by hand, one beakful at a time.</p>
-      <p class="lead">That is the kind of company we want to be: quiet, attentive and willing to build from the ground up.</p>
-      <p class="lead">Our mark borrows the bird's spots: many ideas tested, and one, in pardalote yellow, that proves itself.</p>
+  <section id="mark" class="sec dark" data-stage>
+    <div class="wrap markgrid">
+      <div class="copy">
+        <p class="kicker rv">Why the pardalote</p>
+        <h2 class="rv">Small, sharp-eyed and always at work.</h2>
+        <p class="rv">Pardalotes are some of Australia's smallest birds. They are easy to miss, and they dig their own nesting tunnels by hand, one beakful at a time. That is the company we want to be: quiet, attentive and willing to build from the ground up.</p>
+        <p class="rv">Our mark borrows the spotted pardalote's plumage. Every white spot is an idea we test. The yellow one is the idea customers prove, the one that rises.</p>
+      </div>
+      <div class="marktags">
+        <div class="mark rv" id="markfig">
+          <svg viewBox="0 0 100 100" role="img" aria-label="The Pardalote Ventures mark"><rect width="100" height="100" rx="22" fill="#14130f"/><g fill="#fff"><circle cx="12" cy="25" r="4"/><circle cx="31" cy="13" r="4"/><circle cx="53" cy="12" r="3"/><circle cx="76" cy="15" r="3"/><circle cx="35" cy="30" r="5"/><circle cx="23" cy="45" r="3"/><circle cx="54" cy="42" r="4"/><circle cx="82" cy="36" r="4"/><circle cx="40" cy="54" r="3"/><circle cx="86" cy="54" r="4"/><circle cx="16" cy="74" r="3"/><circle cx="50" cy="77" r="5"/><circle cx="84" cy="71" r="4"/><circle cx="67" cy="87" r="5"/><circle cx="35" cy="88" r="4"/></g><circle cx="64" cy="60" r="11" fill="#f3b811"/></svg>
+          <span class="tag t1">Every idea we test</span>
+          <span class="tag t2">The one customers prove</span>
+        </div>
+      </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section id="company" class="band panel">
-  <div class="wrap split">
-    <div>
-      <h2>Company details</h2>
-      <p class="lead" style="margin-top:16px">For banks, suppliers, platforms and partners.</p>
+  <section id="company" class="sec dark" data-stage>
+    <div class="wrap facts">
+      <div>
+        <p class="kicker rv">Company details</p>
+        <h2 class="rv">For banks, suppliers, platforms and partners.</h2>
+      </div>
+      <dl class="rv">
+        <dt>Legal name</dt><dd>Pardalote Ventures LLC</dd>
+        <dt>Entity type</dt><dd>Limited liability company</dd>
+        <dt>State of formation</dt><dd>Wyoming, United States</dd>
+        <dt>Business</dt><dd>E-commerce retail of consumer products</dd>
+        <dt>Market</dt><dd>United States</dd>
+        <dt>Email</dt><dd><a href="mailto:hello@pardaloteventures.com">hello@pardaloteventures.com</a></dd>
+      </dl>
     </div>
-    <div class="scroll">
-      <table class="facts">
-        <tr><th>Legal name</th><td>Pardalote Ventures LLC</td></tr>
-        <tr><th>Entity type</th><td>Limited liability company</td></tr>
-        <tr><th>State of formation</th><td>Wyoming, United States</td></tr>
-        <tr><th>Business</th><td>E-commerce retail of consumer products</td></tr>
-        <tr><th>Market</th><td>United States</td></tr>
-        <tr><th>Website</th><td>pardaloteventures.com</td></tr>
-        <tr><th>Email</th><td><a href="mailto:hello@pardaloteventures.com">hello@pardaloteventures.com</a></td></tr>
-      </table>
-    </div>
-  </div>
-</section>
+  </section>
 
-<section id="contact" class="band contact">
-  <div class="wrap">
-    <div>
-      <h2>Work with us</h2>
-      <p>Suppliers, manufacturers, service providers and partners are welcome to get in touch. We reply within two business days.</p>
+  <section id="contact" class="contact dark" data-stage>
+    <div class="wrap">
+      <h2 class="rv">Work with us.</h2>
+      <a class="mail rv" style="--d:.1s" href="mailto:hello@pardaloteventures.com">hello@pardaloteventures.com</a>
+      <p class="rv" style="--d:.2s">Suppliers, manufacturers, service providers and partners are welcome to get in touch. We reply within two business days.</p>
     </div>
-    <a class="mail" href="mailto:hello@pardaloteventures.com">hello@pardaloteventures.com</a>
-  </div>
-</section>
+  </section>
 </main>
 
-<footer>
+<footer class="dark">
   <div class="wrap">
     <span>&copy; <span id="yr">2026</span> Pardalote Ventures LLC. Wyoming, USA.</span>
     <nav><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav>
@@ -136,34 +229,122 @@
 
 <script>
 {
-  const yr=document.getElementById('yr');yr.textContent=new Date().getFullYear();
-  let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
-  const spots=(n,x0,y0,w,h,r)=>Array.from({length:n},()=>`<circle cx="${(x0+rnd()*w).toFixed(1)}" cy="${(y0+rnd()*h).toFixed(1)}" r="${(r*(.7+rnd()*.6)).toFixed(1)}" fill="#fff"/>`).join('');
-  const bird=document.getElementById('bird');
-  bird.innerHTML=`
-  <defs>
-    <clipPath id="cb"><path d="M200 300C200 225 262 188 330 196C410 205 455 262 440 330C426 392 360 420 292 410C236 402 200 360 200 300Z"/></clipPath>
-    <clipPath id="ch"><circle cx="228" cy="252" r="66"/></clipPath>
-    <clipPath id="cw"><path d="M282 262C350 236 430 262 470 338L432 362C395 322 340 300 292 302Z"/></clipPath>
-  </defs>
-  <circle cx="470" cy="130" r="64" fill="#fff" opacity=".22"/>
-  <path d="M-20 470C120 440 300 452 420 462S600 470 640 456" stroke="#3b2f22" stroke-width="22" fill="none" stroke-linecap="round"/>
-  <path d="M440 462C480 420 520 410 560 400" stroke="#3b2f22" stroke-width="10" fill="none" stroke-linecap="round"/>
-  <ellipse cx="560" cy="392" rx="30" ry="12" transform="rotate(-24 560 392)" fill="#5c6b3a"/>
-  <ellipse cx="80" cy="440" rx="34" ry="13" transform="rotate(18 80 440)" fill="#5c6b3a"/>
-  <path d="M300 405 292 452M340 405 338 452" stroke="#3b2f22" stroke-width="7" stroke-linecap="round"/>
-  <path d="M420 330 520 372 506 392 410 362Z" fill="${'#14130f'}"/>
-  <path d="M200 300C200 225 262 188 330 196C410 205 455 262 440 330C426 392 360 420 292 410C236 402 200 360 200 300Z" fill="#8b7b63"/>
-  <g clip-path="url(#cb)"><ellipse cx="250" cy="352" rx="78" ry="70" fill="#f6c21a"/><ellipse cx="320" cy="420" rx="110" ry="40" fill="#efe6d2"/></g>
-  <path d="M282 262C350 236 430 262 470 338L432 362C395 322 340 300 292 302Z" fill="#14130f"/>
-  <circle cx="452" cy="352" r="13" fill="#d6452b"/>
-  <g clip-path="url(#cw)">${spots(22,290,240,180,120,5)}</g>
-  <circle cx="228" cy="252" r="66" fill="#14130f"/>
-  <g clip-path="url(#ch)">${spots(16,180,186,110,46,4.5)}<path d="M168 270C200 296 250 300 300 280L300 330 168 330Z" fill="#cfc7b6"/></g>
-  <path d="M180 228C210 220 250 220 286 230" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/>
-  <g class="blink" style="transform-origin:204px 246px"><circle cx="204" cy="246" r="11" fill="#fff"/><circle cx="202" cy="246" r="7" fill="#14130f"/><circle cx="199" cy="243" r="2" fill="#fff"/></g>
-  <path d="M166 250 132 262 166 272Z" fill="#2a2620"/>`;
-  document.getElementById('spots').innerHTML=spots(140,0,0,800,400,7)+'<circle cx="548" cy="226" r="30" fill="#14130f"/><circle cx="548" cy="226" r="20" fill="#f3b811"/>';
+  const doc = document.documentElement;
+  doc.classList.add('js');
+  document.getElementById('yr').textContent = new Date().getFullYear();
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* stage keyframes: hero, approach, values, mark, company, contact */
+  const K = {
+    top:  ['#06070c','#0a1130','#26336a','#a9c3dc','#eef2f1','#f7f6f2'],
+    mid:  ['#080a12','#111a3d','#3c4580','#d2dde4','#f4f5f1','#faf9f6'],
+    bot:  ['#0f1220','#1c2548','#e0957a','#f6dcb4','#fbf7ee','#fffdf8'],
+    h1:   ['#0b0d16','#151b36','#4b4b7c','#bccbc4','#e4eae2','#ebf0e8'],
+    h2:   ['#090b12','#10162d','#353761','#a3b8a9','#d5dfd2','#dfe7dc'],
+    h3:   ['#07080d','#0c1022','#25284c','#88a28e','#c5d3c1','#d1dccd'],
+    stars:[1,.9,.4,0,0,0],
+    hide: [1,.72,.12,0,.22,.3],
+    sx:   [.78,.76,.74,.8,.84,.86],
+    sy:   [.62,.7,.79,.38,.18,.15],
+    sr:   [7,10,22,42,52,54],
+    glow: [0,.25,.9,1,.55,.45]
+  };
+  const hex = h => [1,3,5].map(i => parseInt(h.slice(i,i+2),16));
+  const KC = {}; ['top','mid','bot','h1','h2','h3'].forEach(k => KC[k] = K[k].map(hex));
+  const lerp = (a,b,t) => a + (b-a)*t;
+  const at = (arr,s) => { const i = Math.min(arr.length-2, Math.floor(s)); return lerp(arr[i], arr[i+1], Math.min(1, s-i)); };
+  const col = (k,s) => { const a = KC[k], i = Math.min(a.length-2, Math.floor(s)), t = Math.min(1, s-i); return 'rgb(' + a[i].map((v,j) => Math.round(lerp(v, a[i+1][j], t))).join(',') + ')'; };
+
+  const stages = [...document.querySelectorAll('[data-stage]')];
+  function stage(){
+    let s = 0;
+    const tops = stages.map(el => el.getBoundingClientRect().top);
+    for (let i = 0; i < tops.length; i++){
+      if (tops[i] <= 1){ s = i < tops.length-1 ? i + Math.min(1, -tops[i] / Math.max(1, tops[i+1]-tops[i])) : i; }
+    }
+    const end = document.documentElement.scrollHeight - innerHeight;
+    if (end > 0 && scrollY >= end - 2) s = Math.max(s, stages.length-1);
+    return Math.max(0, Math.min(stages.length-1, s));
+  }
+
+  /* sky canvas */
+  const cv = document.getElementById('sky'), cx = cv.getContext('2d');
+  let W = 0, H = 0, dpr = 1, stars = [];
+  let seed = 7; const rnd = () => (seed = seed*16807 % 2147483647) / 2147483647;
+  function build(){
+    dpr = Math.min(2, devicePixelRatio || 1); W = innerWidth; H = innerHeight;
+    cv.width = W*dpr; cv.height = H*dpr; cx.setTransform(dpr,0,0,dpr,0,0);
+    seed = 7; stars = [];
+    const n = Math.round(Math.min(260, W*H/5200));
+    for (let i = 0; i < n; i++){
+      const layer = i % 3;
+      stars.push({x: rnd()*W, y: rnd()*H*1.6, r: [0.7,1.1,1.7][layer]*(.7+rnd()*.7), sp: [.04,.09,.16][layer], ph: rnd()*6.28, tw: .6+rnd()*1.6});
+    }
+  }
+  let S = 0, t0 = performance.now();
+  function draw(now){
+    const s = S, t = (now - t0)/1000;
+    const g = cx.createLinearGradient(0,0,0,H);
+    g.addColorStop(0, col('top',s)); g.addColorStop(.55, col('mid',s)); g.addColorStop(1, col('bot',s));
+    cx.fillStyle = g; cx.fillRect(0,0,W,H);
+    const sa = at(K.stars,s);
+    if (sa > .01){
+      cx.fillStyle = '#fff';
+      const span = H*1.6;
+      for (const st of stars){
+        let y = (st.y - scrollY*st.sp) % span; if (y < 0) y += span;
+        if (y > H+4) continue;
+        const a = sa * (reduce ? .85 : .62 + .38*Math.sin(t*st.tw + st.ph));
+        cx.globalAlpha = Math.max(0, a); cx.beginPath(); cx.arc(st.x, y, st.r, 0, 6.283); cx.fill();
+      }
+      cx.globalAlpha = 1;
+    }
+    const x = at(K.sx,s)*W, y = at(K.sy,s)*H, r = at(K.sr,s)*Math.min(1, W/900*.6+.4), gl = at(K.glow,s);
+    if (gl > .01){
+      const halo = cx.createRadialGradient(x,y,r*.6,x,y,r*6);
+      halo.addColorStop(0, 'rgba(243,184,17,' + (.42*gl) + ')'); halo.addColorStop(.35, 'rgba(246,206,120,' + (.16*gl) + ')'); halo.addColorStop(1, 'rgba(246,206,120,0)');
+      cx.fillStyle = halo; cx.fillRect(0,0,W,H);
+    }
+    cx.fillStyle = '#f3b811'; cx.beginPath(); cx.arc(x, y, r, 0, 6.283); cx.fill();
+  }
+
+  /* hills, header, clock, timeline, statement */
+  const hills = document.getElementById('hills'), hp = ['h1','h2','h3'].map(id => document.getElementById(id));
+  const top = document.getElementById('top'), clock = document.getElementById('clock');
+  const line = document.getElementById('line'), steps = [...document.querySelectorAll('#steps .step')];
+  const stmt = document.getElementById('statement');
+  stmt.innerHTML = stmt.textContent.trim().split(/\s+/).map(w => '<span>' + w.replace(/&/g,'&amp;').replace(/</g,'&lt;') + ' </span>').join('');
+  const words = [...stmt.children];
+  const mark = document.querySelector('.marktags');
+  const prog = el => { const r = el.getBoundingClientRect(); return Math.max(0, Math.min(1, (innerHeight*.85 - r.top) / (innerHeight*.6))); };
+
+  function update(){
+    S = stage();
+    const hide = at(K.hide,S);
+    hills.style.transform = 'translateY(' + (hide*100) + '%)';
+    hp.forEach((p,i) => { p.style.fill = col('h' + (i+1), S); p.style.transform = 'translateY(' + (hide*(i+1)*18) + 'px)'; });
+    const day = S > 2.55;
+    top.style.setProperty('--hfg', day ? '#14130f' : '#f2f0ea');
+    top.style.setProperty('--hbg', day ? 'rgba(247,246,242,.6)' : 'rgba(6,7,12,.35)');
+    top.classList.toggle('scrolled', scrollY > 40);
+    const mins = Math.round(280 + S/(stages.length-1) * 420);
+    clock.textContent = String(Math.floor(mins/60)).padStart(2,'0') + ':' + String(mins%60).padStart(2,'0');
+    const lp = prog(line); line.style.setProperty('--lp', lp);
+    steps.forEach((st,i) => st.classList.toggle('on', lp > i/2.2 + .02));
+    const sp = reduce ? 1 : prog(stmt) * 1.25;
+    words.forEach((w,i) => w.style.setProperty('--o', Math.max(.22, Math.min(1, sp*words.length - i))));
+    if (!reduce){ const r = mark.getBoundingClientRect(); mark.style.transform = 'translateY(' + ((r.top + r.height/2 - innerHeight/2) * -.08) + 'px)'; }
+  }
+
+  let queued = false;
+  const tick = () => { queued = false; update(); if (reduce) draw(performance.now()); };
+  addEventListener('scroll', () => { if (!queued){ queued = true; requestAnimationFrame(tick); } }, {passive:true});
+  addEventListener('resize', () => { build(); update(); draw(performance.now()); });
+  build(); update(); draw(performance.now());
+  if (!reduce){ const loop = now => { draw(now); requestAnimationFrame(loop); }; requestAnimationFrame(loop); }
+
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }), {rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.rv').forEach(el => io.observe(el));
 }
 </script>
 </body>
