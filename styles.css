@@ -22,7 +22,7 @@ p{margin:0}
 .top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:Sora,Inter,sans-serif;font-weight:600;font-size:17px;letter-spacing:-.01em;white-space:nowrap}
-.brand img{width:28px;height:28px}
+.brand img{width:30px;height:30px}
 .nav{display:flex;gap:clamp(14px,2.4vw,32px);font-size:15px}
 .nav a{text-decoration:none;color:var(--soft)}
 .nav a:hover{color:var(--ink)}
